@@ -1,19 +1,20 @@
-version: "3.8"
-
 services:
   dnscrypt-proxy:
     image: klutchell/dnscrypt-proxy:latest
     container_name: dnscrypt-proxy
     restart: unless-stopped
     ports:
-      - "5300:53/udp"
-      - "5300:53/tcp"
+      - "5053:5053/udp"  # Map host 5053 to container 5053
+      - "5053:5053/tcp"
     volumes:
       - dnscrypt_config:/config
+      - ./dnscrypt-logs:/var/log/dnscrypt-proxy
     environment:
       TZ: "America/New_York"
     command: >
       -config /config/dnscrypt-proxy.toml
+    networks:
+      - pihole_network
 
   pihole:
     image: pihole/pihole:latest
@@ -25,12 +26,14 @@ services:
       - "53:53/udp"
       - "67:67/udp"
       - "8080:80"
-      - "443:443"
+      - "8443:443"
     environment:
       TZ: "America/New_York"
       WEBPASSWORD: "${PIHOLE_WEBPASSWORD}"
-      PIHOLE_DNS_: "127.0.0.1#5300"
+      PIHOLE_DNS_: "dnscrypt-proxy#5053"  # Update to use container name
       HOSTNAME: "pi.hole"
+      PIHOLE_UID: "1000"
+      PIHOLE_GID: "1000"
     volumes:
       - pihole_etc_pihole:/etc/pihole
       - pihole_etc_dnsmasq:/etc/dnsmasq.d
@@ -38,8 +41,14 @@ services:
       - NET_ADMIN
     depends_on:
       - dnscrypt-proxy
+    networks:
+      - pihole_network
 
 volumes:
   dnscrypt_config:
   pihole_etc_pihole:
   pihole_etc_dnsmasq:
+
+networks:
+  pihole_network:
+    driver: bridge

@@ -29,8 +29,10 @@
 ##
 ## Remove the leading # first to enable this; lines starting with # are ignored.
 
-#server_names = ['scaleway-fr', 'google', 'yandex', 'cloudflare']
-server_names = ['quad9-dnscrypt-ip4-filter-pri', 'quad9-dnscrypt-ip6-filter-pri']
+# server_names = ['scaleway-fr', 'google', 'yandex', 'cloudflare']
+disabled_server_names = ['*']
+server_names = ['quad9-dnscrypt-ip4-filter-pri', 'quad9-dnscrypt-ip4-filter-sec']
+
 
 ## List of local addresses and ports to listen to. Can be IPv4 and/or IPv6.
 ## Example with both IPv4 and IPv6:
@@ -464,8 +466,8 @@ cache_neg_max_ttl = 600
 ## Path to the query log file (absolute, or relative to the same directory as the config file)
 ## Can be set to /dev/stdout in order to log to the standard output.
 
-# file = 'query.log'
-
+#file = 'query.log'
+file = '/var/log/dnscrypt-proxy/query.log'
 
 ## Query log format (currently supported: tsv and ltsv)
 
@@ -678,21 +680,21 @@ format = 'tsv'
 
   ### An example of a remote source from https://github.com/DNSCrypt/dnscrypt-resolvers
 
-  [sources.public-resolvers]
-    urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md', 'https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md', 'https://ipv6.download.dnscrypt.info/resolvers-list/v3/public-resolvers.md']
-    cache_file = 'public-resolvers.md'
-    minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
-    refresh_delay = 72
-    prefix = ''
+#  [sources.public-resolvers]
+#    urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md', 'https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md', 'https://ipv6.download.dnscrypt.info/resolvers-list/v3/public-resolvers.md']
+#    cache_file = 'public-resolvers.md'
+#    minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+#    refresh_delay = 72
+#    prefix = ''
 
   ### Anonymized DNS relays
 
-  [sources.relays]
-    urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/relays.md', 'https://download.dnscrypt.info/resolvers-list/v3/relays.md', 'https://ipv6.download.dnscrypt.info/resolvers-list/v3/relays.md']
-    cache_file = 'relays.md'
-    minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
-    refresh_delay = 72
-    prefix = ''
+#  [sources.relays]
+#    urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/relays.md', 'https://download.dnscrypt.info/resolvers-list/v3/relays.md', 'https://ipv6.download.dnscrypt.info/resolvers-list/v3/relays.md']
+#    cache_file = 'relays.md'
+#    minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+#    refresh_delay = 72
+#    prefix = ''
 
   ### ODoH (Oblivious DoH) servers and relays
 
@@ -711,11 +713,12 @@ format = 'tsv'
 
   ### Quad9
 
-  # [sources.quad9-resolvers]
-  #   urls = ['https://www.quad9.net/quad9-resolvers.md']
-  #   minisign_key = 'RWQBphd2+f6eiAqBsvDZEBXBGHQBJfeG6G+wJPPKxCZMoEQYpmoysKUN'
-  #   cache_file = 'quad9-resolvers.md'
-  #   prefix = 'quad9-'
+[sources.quad9-resolvers]
+  urls = ['https://quad9.net/dnscrypt/quad9-resolvers.md', 'https://raw.githubusercontent.com/Quad9DNS/dnscrypt-settings/main/dnscrypt/quad9-resolvers.md']
+  minisign_key = 'RWQBphd2+f6eiAqBsvDZEBXBGHQBJfeG6G+wJPPKxCZMoEQYpmoysKUN'
+  cache_file = 'quad9-resolvers.md'
+  refresh_delay = 72
+  prefix = 'quad9-'
 
   ### Another example source, with resolvers censoring some websites not appropriate for children
   ### This is a subset of the `public-resolvers` list, so enabling both is useless.
@@ -866,3 +869,4 @@ skip_incompatible = false
 
   # [static.myserver]
   #   stamp = 'sdns://AQcAAAAAAAAAAAAQMi5kbnNjcnlwdC1jZXJ0Lg'
+#server_names = ['quad9-dnscrypt-ip4-filter-pri', 'quad9-dnscrypt-ip4-filter-sec']

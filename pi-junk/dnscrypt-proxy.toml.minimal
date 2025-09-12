@@ -1,0 +1,4 @@
+server_names = ['quad9-dnscrypt-ip4-filter-pri']
+listen_addresses = ['0.0.0.0:5053']
+bootstrap_resolvers = ['9.9.9.11:53']
+log_level = 2
